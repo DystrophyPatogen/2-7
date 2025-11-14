@@ -1,0 +1,31 @@
+<div class="w-full h-full bg-gray-800 text-white p-4 rounded-l-lg">
+  <div x-show="accessToken">
+    <!-- Створення нової кімнати -->
+    <div class="mb-6">
+      <h3 class="font-bold mb-2">Create New Room</h3>
+      <input x-model="newRoomName" placeholder="Room name" 
+             class="border p-2 w-full rounded text-black mb-2">
+      <button @click="createRoom()" 
+              class="bg-green-500 text-white p-2 w-full rounded hover:bg-green-600 transition">
+        Create Room
+      </button>
+    </div>
+
+    <!-- Список кімнат -->
+    <div>
+      <h3 class="font-bold mb-2">Your Rooms:</h3>
+      <div class="space-y-1 max-h-96 overflow-y-auto">
+        <template x-for="room in rooms" :key="room.roomId">
+          <div @click="switchRoom(room.roomId)" 
+               class="p-2 rounded cursor-pointer hover:bg-gray-700 transition"
+               :class="{ 'bg-gray-700': roomId === room.roomId }">
+            <span x-text="room.name"></span>
+          </div>
+        </template>
+        <template x-if="rooms.length === 0">
+          <p class="text-gray-400 text-center">No rooms yet</p>
+        </template>
+      </div>
+    </div>
+  </div>
+</div>
